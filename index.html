@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Or Arieli — Digital Brand Guidelines</title>
+  <!-- STTW Favicon (Data URI Vector) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234B4CD8'/%3E%3Cpath d='M12 18h32a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H26l-8 7v-7h-6a4 4 0 0 1-4-4V22a4 4 0 0 1 4-4z' fill='%23FFFFFF'/%3E%3Ctext x='32' y='36' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='13' fill='%230D0F35'%3ESTTW%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet" />
@@ -50,7 +52,7 @@
       unicode-bidi: isolate;
     }
 
-    /* Inline SVG Logo Color Control */
+    /* Inline SVG Logo Color Variations */
     .brand-logo-svg {
       display: block;
       height: auto;
@@ -64,12 +66,25 @@
       fill: var(--brand-indigo-logo);
     }
 
-    .brand-logo-svg.inverse .logo-text {
+    /* Monochrome Navy (logonew.png) */
+    .brand-logo-svg.mono-navy .logo-text,
+    .brand-logo-svg.mono-navy .logo-bracket {
+      fill: var(--brand-navy);
+    }
+
+    /* Inverse Two-Tone */
+    .brand-logo-svg.inverse-duotone .logo-text {
       fill: #FFFFFF;
     }
 
-    .brand-logo-svg.inverse .logo-bracket {
+    .brand-logo-svg.inverse-duotone .logo-bracket {
       fill: #8E90FF;
+    }
+
+    /* Monochrome Pure White (logo_white.png) */
+    .brand-logo-svg.mono-white .logo-text,
+    .brand-logo-svg.mono-white .logo-bracket {
+      fill: #FFFFFF;
     }
 
     /* Navigation */
@@ -302,7 +317,7 @@
       color: var(--surface-white);
     }
 
-    .logo-box svg {
+    .logo-box svg.full-lockup {
       max-width: 240px;
       width: 100%;
       margin: auto 0;
@@ -319,8 +334,46 @@
       border-top: 1px solid rgba(128, 128, 148, 0.22);
     }
 
+    /* Sub-mark / Favicon Card */
+    .submark-row {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 24px;
+    }
+
+    .icon-preview-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      margin: auto 0;
+    }
+
+    .sttw-badge-sq {
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+      background: var(--brand-indigo-web);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(75, 76, 216, 0.26);
+    }
+
+    .sttw-badge-circle {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--brand-navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(13, 15, 53, 0.2);
+    }
+
     .clearspace-demo {
-      margin-top: 28px;
+      margin-top: 24px;
       background: var(--surface-white);
       border: 1px dashed var(--brand-indigo-logo);
       border-radius: var(--radius-card);
@@ -568,13 +621,17 @@
       .hero {
         padding: 72px 5% 80px;
       }
+      .submark-row {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Reusable SVG Symbol Definition -->
+  <!-- Reusable SVG Symbols -->
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none;">
+    <!-- Full Logo Lockup -->
     <symbol id="or-arieli-logo" viewBox="0 0 170.6 48">
       <g class="logo-text">
         <path d="M5.9,11.9c-.7-.4-1.2-.9-1.6-1.5-.4-.6-.6-1.4-.6-2.2s.2-1.5.6-2.2c.4-.6.9-1.2,1.6-1.5.7-.4,1.4-.5,2.3-.5s1.6.2,2.2.5c.7.4,1.2.9,1.6,1.5.4.6.6,1.4.6,2.2s-.2,1.5-.6,2.2c-.4.6-.9,1.1-1.6,1.5-.7.4-1.4.5-2.2.5s-1.6-.2-2.3-.5ZM9.8,11c.5-.3.9-.7,1.1-1.1.3-.5.4-1,.4-1.6s-.1-1.1-.4-1.6c-.3-.5-.7-.9-1.1-1.1-.5-.3-1-.4-1.6-.4s-1.2.1-1.6.4c-.5.3-.9.7-1.2,1.1-.3.5-.4,1-.4,1.6s.1,1.1.4,1.6c.3.5.7.9,1.2,1.1.5.3,1,.4,1.6.4s1.2-.1,1.6-.4Z"/>
@@ -622,6 +679,12 @@
         <path d="M22.4,44c-.2,0-.3,0-.5-.1-.4-.2-.6-.5-.6-.9v-6.3h-11.6c-3.2,0-5.7-2.6-5.7-5.7v-1.4h2.1v1.4c0,2,1.6,3.7,3.7,3.7h12.6c.6,0,1,.5,1,1v5.3l7.7-5.8c.4-.3.9-.5,1.4-.5h53.3v2.1h-53.4l-9.4,7.2c-.2.1-.4.2-.6.2Z"/>
       </g>
     </symbol>
+
+    <!-- STTW Monogram Sub-mark (reconstructed cleanly from ICO.jpg) -->
+    <symbol id="sttw-submark" viewBox="0 0 64 64">
+      <path d="M11 16h34a9 9 0 0 1 9 9v13a9 9 0 0 1-9 9H27l-9 8v-8h-7a3 3 0 0 1-3-3V19a3 3 0 0 1 3-3z" fill="#FFFFFF"/>
+      <text x="31" y="36.5" text-anchor="middle" font-family="'Google Sans', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4" fill="#0D0F35">STTW</text>
+    </symbol>
   </svg>
 
   <!-- Top Navigation -->
@@ -631,7 +694,7 @@
     </a>
     <ul class="nav-links">
       <li><a href="#essence">זהות ומיצוב</a></li>
-      <li><a href="#logo">לוגו ושימושים</a></li>
+      <li><a href="#logo">לוגו וסמל</a></li>
       <li><a href="#colors">פלטת צבעים</a></li>
       <li><a href="#typography">טיפוגרפיה</a></li>
       <li><a href="#ui">שפה גרפית ו-UI</a></li>
@@ -646,10 +709,10 @@
       <h1>לצמוח ולהוביל שינוי בעידן הבינה המלאכותית</h1>
       <p>
         ספר המותג הדיגיטלי של <strong>אור אריאלי — Someone to think with</strong>.
-        מרכז את השפה הוויזואלית, הלוגו, פלטת הצבעים, הטיפוגרפיה ורכיבי הממשק עבור כלל הנכסים הדיגיטליים.
+        מרכז את השפה הוויזואלית, הלוגו, סמל המותג, פלטת הצבעים, הטיפוגרפיה ורכיבי הממשק.
       </p>
       <div class="hero-actions">
-        <a href="#logo" class="btn-hero-primary">לוגו ושפה ויזואלית</a>
+        <a href="#logo" class="btn-hero-primary">לוגו וסמל המותג</a>
         <a href="#tokens" class="btn-hero-secondary">העתקת CSS Tokens</a>
       </div>
     </div>
@@ -684,49 +747,79 @@
     </div>
   </section>
 
-  <!-- 2. Logo System -->
+  <!-- 2. Logo System & STTW Sub-mark -->
   <section id="logo" class="alt-bg">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">02 • Logo System</span>
-        <h2>הלוגו הראשי וגרסאות רקע</h2>
-        <p>הלוגו מוטמע כ-Inline SVG מלא, כך שניתן לשלוט בנפרד בצבע הטקסט ובצבע קווי בועת השיח בכל רקע.</p>
+        <span class="section-kicker">02 • Logo System & Brand Mark</span>
+        <h2>הלוגו הראשי, גרסאות מונוכרום וסמל STTW</h2>
+        <p>כלל גרסאות הלוגו מתוך חבילת המיתוג מוטמעות כ-Inline SVG מלא לשימוש חד בכל גודל ובכל פורמט.</p>
       </div>
 
       <div class="logo-grid">
         <div class="logo-box light">
-          <svg class="brand-logo-svg" viewBox="0 0 170.6 48"><use href="#or-arieli-logo"/></svg>
+          <svg class="brand-logo-svg full-lockup" viewBox="0 0 170.6 48"><use href="#or-arieli-logo"/></svg>
           <div class="logo-caption">
-            <span>גרסה ראשית — רקע לבן</span>
-            <span class="en">#0D0F35 + #595CF0</span>
+            <span>גרסה ראשית צבעונית</span>
+            <span class="en">logo_new.svg</span>
           </div>
         </div>
 
         <div class="logo-box ivory">
-          <svg class="brand-logo-svg" viewBox="0 0 170.6 48"><use href="#or-arieli-logo"/></svg>
+          <svg class="brand-logo-svg mono-navy full-lockup" viewBox="0 0 170.6 48"><use href="#or-arieli-logo"/></svg>
           <div class="logo-caption">
-            <span>גרסה משנית — רקע שנהב</span>
-            <span class="en">On #F3F3EB</span>
+            <span>מונוכרום כהה (נייבי אחיד)</span>
+            <span class="en">logonew.png (#0D0F35)</span>
           </div>
         </div>
 
         <div class="logo-box dark">
-          <svg class="brand-logo-svg inverse" viewBox="0 0 170.6 48"><use href="#or-arieli-logo"/></svg>
+          <svg class="brand-logo-svg inverse-duotone full-lockup" viewBox="0 0 170.6 48"><use href="#or-arieli-logo"/></svg>
           <div class="logo-caption">
-            <span>נגטיב — רקע כחול נייבי</span>
+            <span>נגטיב דו-גווני — רקע כהה</span>
             <span class="en">#FFFFFF + #8E90FF</span>
           </div>
         </div>
 
         <div class="logo-box indigo">
-          <svg class="brand-logo-svg inverse" viewBox="0 0 170.6 48"><use href="#or-arieli-logo"/></svg>
+          <svg class="brand-logo-svg mono-white full-lockup" viewBox="0 0 170.6 48"><use href="#or-arieli-logo"/></svg>
           <div class="logo-caption">
-            <span>נגטיב — רקע כחול רויאל</span>
-            <span class="en">On #4B4CD8</span>
+            <span>נגטיב לבן מלא</span>
+            <span class="en">logo_white.png (#FFFFFF)</span>
           </div>
         </div>
       </div>
 
+      <!-- STTW Submark / Favicon -->
+      <div class="submark-row">
+        <div class="logo-box light" style="min-height:200px;">
+          <div class="icon-preview-group">
+            <div class="sttw-badge-sq" title="App / Favicon Square">
+              <svg width="56" height="56"><use href="#sttw-submark"/></svg>
+            </div>
+            <div class="sttw-badge-circle" title="Social Avatar Circle">
+              <svg width="54" height="54"><use href="#sttw-submark"/></svg>
+            </div>
+          </div>
+          <div class="logo-caption">
+            <span>סמל מוקטן ו-Favicon</span>
+            <span class="en">STTW (ICO)</span>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex; flex-direction:column; justify-content:center;">
+          <span class="section-kicker en">Sub-mark & Avatar</span>
+          <h3>סמל מקוצר: STTW (Someone To Think With)</h3>
+          <p style="margin-bottom:10px;">
+            הסמל המוקטן משלב את בועת השיח הלבנה מתוך שפת הלוגו יחד עם ראשי התיבות <strong>STTW</strong>.
+          </p>
+          <p>
+            <strong>שימושים מומלצים:</strong> Favicon ללשונית הדפדפן, תמונת פרופיל ב-LinkedIn / WhatsApp, חותמת מים למצגות ואייקון למובייל.
+          </p>
+        </div>
+      </div>
+
+      <!-- Clearspace -->
       <div class="clearspace-demo">
         <div class="safe-zone">
           <svg class="brand-logo-svg" viewBox="0 0 170.6 48"><use href="#or-arieli-logo"/></svg>
@@ -737,7 +830,7 @@
             יש לשמור על שוליים נקיים סביב הלוגו בגובה האות <strong>O</strong> מתוך המילה OR מכל ארבעת הצדדים, ללא אלמנטים גרפיים או טקסטים סמוכים.
           </p>
           <p style="font-size:0.9rem;">
-            <strong>גודל מינימום בדיגיטל:</strong> רוחב <span class="en">135px</span> (גובה ~<span class="en">38px</span>).<br />
+            <strong>גודל מינימום בדיגיטל:</strong> רוחב <span class="en">135px</span> (מתחת לרוחב זה יש לעבור לסמל <span class="en">STTW</span>).<br />
             <strong>גודל מינימום בדפוס:</strong> רוחב <span class="en">32mm</span>.
           </p>
         </div>
@@ -763,235 +856,8 @@
           <div class="swatch-info">
             <div class="swatch-name">Midnight Navy</div>
             <span class="swatch-hex">#0D0F35</span>
-            <p class="swatch-role">טיפוגרפיה ראשית בלוגו, כותרות כהות ורקעי עומק.</p>
+            <p class="swatch-role">טיפוגרפיה ראשית בלוגו, גרסת מונוכרום וכותרות כהות.</p>
           </div>
         </div>
 
-        <div class="swatch-card" onclick="copyText('#595CF0')">
-          <div class="swatch-color" style="background:#595CF0; color:#FFFFFF;">
-            <span>LOGO INDIGO</span>
-            <span>COPY</span>
-          </div>
-          <div class="swatch-info">
-            <div class="swatch-name">Electric Indigo</div>
-            <span class="swatch-hex">#595CF0</span>
-            <p class="swatch-role">אלמנטים גרפיים בלוגו, הדגשות אינטראקטיביות וקישורים.</p>
-          </div>
-        </div>
-
-        <div class="swatch-card" onclick="copyText('#4B4CD8')">
-          <div class="swatch-color" style="background:#4B4CD8; color:#FFFFFF;">
-            <span>WEB PRIMARY</span>
-            <span>COPY</span>
-          </div>
-          <div class="swatch-info">
-            <div class="swatch-name">Royal Indigo</div>
-            <span class="swatch-hex">#4B4CD8</span>
-            <p class="swatch-role">רקעי Hero, סטריפים מרכזיים באתר וכפתורים פעילים.</p>
-          </div>
-        </div>
-
-        <div class="swatch-card" onclick="copyText('#130A42')">
-          <div class="swatch-color" style="background:#130A42; color:#FFFFFF;">
-            <span>FOOTER DARK</span>
-            <span>COPY</span>
-          </div>
-          <div class="swatch-info">
-            <div class="swatch-name">Deep Obsidian Blue</div>
-            <span class="swatch-hex">#130A42</span>
-            <p class="swatch-role">רקע פוטר (Footer) וגבולות כהים בנכסי דיגיטל.</p>
-          </div>
-        </div>
-
-        <div class="swatch-card" onclick="copyText('#F3F3EB')">
-          <div class="swatch-color" style="background:#F3F3EB; color:#0D0F35; border-bottom:1px solid #E2E2EC;">
-            <span>SOFT SURFACE</span>
-            <span>COPY</span>
-          </div>
-          <div class="swatch-info">
-            <div class="swatch-name">Warm Ivory</div>
-            <span class="swatch-hex">#F3F3EB</span>
-            <p class="swatch-role">רקע משני לסירוגין בין מקטעי תוכן באתר ובמצגות.</p>
-          </div>
-        </div>
-
-        <div class="swatch-card" onclick="copyText('#FA0083')">
-          <div class="swatch-color" style="background:linear-gradient(135deg, #595CF0 0%, #FA0083 100%); color:#FFFFFF;">
-            <span>ACCENT SWATCH</span>
-            <span>COPY</span>
-          </div>
-          <div class="swatch-info">
-            <div class="swatch-name">Vibrant Magenta</div>
-            <span class="swatch-hex">#FA0083</span>
-            <p class="swatch-role">צבע הדגשה משני מתוך קובץ המקור של המותג (שימוש מבוקר).</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Typography -->
-  <section id="typography" class="alt-bg">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker">04 • Typography</span>
-        <h2>מערכת טיפוגרפית אחידה (<span class="en">Google Sans</span>)</h2>
-        <p>
-          באתר המקורי (מבוסס Wix) נעשה שימוש בגופן <strong>Almoni (אלמוני)</strong>.
-          עבור נכסים דיגיטליים, אפליקציות וקוד מחוץ לסביבת Wix, נבחר <strong>Google Sans</strong> כפונט הרשמי — גופן פתוח הזהה באופיו הגיאומטרי-הומניסטי ובקריאות הגבוהה שלו בעברית ובאנגלית.
-        </p>
-      </div>
-
-      <div class="type-grid">
-        <div class="card">
-          <span class="section-kicker">עברית • HEBREW PRIMARY</span>
-          <h3>Google Sans (חלופה ל-Almoni)</h3>
-          <div class="type-sample-lg">אבגדהוזחטיכלמנסעפצקרשת<br />מנהיגות אנושית בעידן של שינוי</div>
-          <p>משמש לכלל הכותרות, הטקסט הרץ, כפתורי הניווט והמאמרים בנכסים הדיגיטליים.</p>
-          <div class="type-weights">
-            <span class="weight-tag" style="font-weight:400;">Regular 400</span>
-            <span class="weight-tag" style="font-weight:500;">Medium 500</span>
-            <span class="weight-tag" style="font-weight:600;">SemiBold 600</span>
-            <span class="weight-tag" style="font-weight:700;">Bold 700</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <span class="section-kicker en">ENGLISH • BILINGUAL HARMONY</span>
-          <h3 class="en">Google Sans</h3>
-          <div class="type-sample-lg en" style="font-size:1.85rem;">ABCDEFGHIJKLM<br />SOMEONE TO THINK WITH</div>
-          <p>תומך באופן אחיד בלוגו, במונחים מקצועיים באנגלית בתוך טקסט עברי ובגרסה האנגלית של האתר.</p>
-          <div class="type-weights en">
-            <span class="weight-tag" style="font-weight:400;">Regular 400</span>
-            <span class="weight-tag" style="font-weight:500;">Medium 500</span>
-            <span class="weight-tag" style="font-weight:700;">Bold 700</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. UI Components & Visual Language -->
-  <section id="ui">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker">05 • UI Components & Visual Language</span>
-        <h2>רכיבי ממשק ושפה גרפית</h2>
-        <p>דוגמה אינטראקטיבית לכפתורי התגיות (Pills) מתוך עמוד Executive Support Desk באתר — לחצו לבחירה:</p>
-      </div>
-
-      <div class="card" style="background:var(--surface-ivory);">
-        <div class="pill-showcase" id="pillGroup">
-          <button type="button" class="brand-pill" onclick="togglePill(this)">Executive Assessment</button>
-          <button type="button" class="brand-pill" onclick="togglePill(this)">מבחני HOGAN</button>
-          <button type="button" class="brand-pill active" onclick="togglePill(this)">Organizational Excellence</button>
-          <button type="button" class="brand-pill" onclick="togglePill(this)">Change Management</button>
-          <button type="button" class="brand-pill" onclick="togglePill(this)">Organizational Development</button>
-          <button type="button" class="brand-pill" onclick="togglePill(this)">Career Development & Coaching</button>
-          <button type="button" class="brand-pill" onclick="togglePill(this)">Innovation</button>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <h3>כפתורי פעולה ותגיות</h3>
-            <p>עיגול מלא (<span class="en">9999px</span>), מסגרת <span class="en">1px</span> על רקע לבן במצב רגיל, ומילוי <span class="en">#4B4CD8</span> עם הצללה עדינה במצב פעיל.</p>
-          </div>
-          <div class="card">
-            <h3>רקעים נקיים וגרדיאנטים</h3>
-            <p>מעבר חלק בין <span class="en">#0D0F35</span> ל-<span class="en">#4B4CD8</span> בבאנרים ראשיים, לצד מקטעי קריאה מרווחים על לבן ושנהב (<span class="en">#F3F3EB</span>).</p>
-          </div>
-          <div class="card">
-            <h3>שפה צילומית</h3>
-            <p>פורטרטים מוארים בלבוש עסקי-מוקפד (בלייזר כהה), שפת גוף פתוחה ונגישה המשולבת על רקע גרדיאנט המותג.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Design Tokens for Git -->
-  <section id="tokens" class="alt-bg">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-kicker">06 • Developer Handoff & CSS Tokens</span>
-        <h2>משתני עיצוב מוכנים להטמעה בקוד</h2>
-        <p>העתיקו את משתני ה-CSS ישירות לקובץ הסגנונות של האתר או אפליקציית ה-Web שלכם:</p>
-      </div>
-
-      <div class="code-box">
-        <button type="button" class="copy-btn" onclick="copyCode()">העתק CSS</button>
-<pre id="cssTokens">:root {
-  /* Brand Core Colors (from logo_new.svg & orarieli.com) */
-  --color-brand-navy: #0D0F35;
-  --color-brand-footer: #130A42;
-  --color-brand-indigo: #595CF0;
-  --color-brand-royal: #4B4CD8;
-  --color-brand-accent: #FA0083;
-
-  /* Surfaces & Neutrals */
-  --color-surface-white: #FFFFFF;
-  --color-surface-ivory: #F3F3EB;
-  --color-border-subtle: #E2E2EC;
-  --color-text-muted: #5A5D7A;
-
-  /* Gradients */
-  --gradient-brand-hero: linear-gradient(135deg, #0D0F35 0%, #4B4CD8 100%);
-  --gradient-brand-accent: linear-gradient(135deg, #595CF0 0%, #FA0083 100%);
-
-  /* Typography & Radii (Google Sans as open alternative to Wix Almoni) */
-  --font-hebrew: 'Google Sans', sans-serif;
-  --font-english: 'Google Sans', sans-serif;
-  --radius-card: 18px;
-  --radius-pill: 9999px;
-}</pre>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer>
-    <div class="footer-inner">
-      <div class="footer-logo">
-        <svg class="brand-logo-svg inverse" viewBox="0 0 170.6 48"><use href="#or-arieli-logo"/></svg>
-      </div>
-      <div style="font-size:0.95rem;">
-        Trusted Advisor • Life-Work Integration • Executive Support Desk
-      </div>
-    </div>
-    <div class="footer-copy">
-      <span>© כל הזכויות שמורות לאור אריאלי — Someone to think with</span>
-      <span class="en">Digital Brand Guidelines v1.2 • 2026</span>
-    </div>
-  </footer>
-
-  <div class="toast" id="toast">הועתק ללוח!</div>
-
-  <script>
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
-    }
-
-    function copyText(hex) {
-      navigator.clipboard.writeText(hex).then(() => {
-        showToast('קוד הצבע ' + hex + ' הועתק!');
-      });
-    }
-
-    function copyCode() {
-      const code = document.getElementById('cssTokens').innerText;
-      navigator.clipboard.writeText(code).then(() => {
-        showToast('משתני ה-CSS הועתקו ללוח!');
-      });
-    }
-
-    function togglePill(btn) {
-      document.querySelectorAll('#pillGroup .brand-pill').forEach(el => el.classList.remove('active'));
-      btn.classList.add('active');
-    }
-  </script>
-</body>
-</html>
+        <div class="swatch-card" onclick="
